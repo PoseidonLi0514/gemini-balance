@@ -31,9 +31,8 @@ class GeminiResponseHandler(ResponseHandler):
     def handle_response(
         self, response: Dict[str, Any], model: str, stream: bool = False, usage_metadata: Optional[Dict[str, Any]] = None
     ) -> Dict[str, Any]:
-        if stream:
-            return _handle_gemini_stream_response(response, model, stream)
-        return _handle_gemini_normal_response(response, model, stream)
+        # Gemini接口返回的思考内容和回复部分会保持原样透传
+        return response
 
 
 def _handle_openai_stream_response(
